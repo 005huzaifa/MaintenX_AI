@@ -704,17 +704,17 @@ def chart_selected_rul(fleet: dict, selected_id: str, config: dict) -> go.Figure
 def render_sidebar(model_status: dict) -> str:
     """Render sidebar branding, navigation radio, inference mode badge, and user profile."""
     with st.sidebar:
-        col_logo, col_title = st.columns([1, 2.6])
+        col_logo, col_title = st.columns([1.1, 2.5])
         with col_logo:
             if LOGO_PATH.exists():
-                st.image(Image.open(LOGO_PATH), width=52)
+                st.image(Image.open(LOGO_PATH), width=64)
             else:
                 st.markdown("## ⚙️")
         with col_title:
             st.markdown(
-                "<div style='padding-top:4px;'>"
-                "<div style='font-size:1.05rem;font-weight:700;letter-spacing:0.04em;color:#E8E8E5;'>MaintenX_<span style='color:#C69A48;'>AI</span></div>"
-                "<div style='font-size:0.72rem;color:#92999D;'>Industrial Diagnostics</div>"
+                "<div style='padding-top:6px;'>"
+                "<div style='font-size:1.25rem;font-weight:700;letter-spacing:0.04em;color:#E8E8E5;'>MaintenX <span style='color:#C69A48;'>AI</span></div>"
+                "<div style='font-size:0.76rem;color:#92999D;'>Industrial Diagnostics</div>"
                 "</div>",
                 unsafe_allow_html=True,
             )
