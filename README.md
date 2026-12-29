@@ -110,9 +110,7 @@ MaintenX_AI/
 │   └── lstm_model.pth                  # Trained RULLSTM PyTorch weights
 └── Docs/
     ├── MaintenX_AI PBL Report.pdf      # Project report
-    ├── MaintenX_AI PBL Presentation.pptx # Project presentation
-    ├── README.md                       # Reference documentation
-    └── requirements.txt                # Reference dependency list
+    └── MaintenX_AI PBL Presentation.pptx # Project presentation
 ```
 
 ---
