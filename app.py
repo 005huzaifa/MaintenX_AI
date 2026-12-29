@@ -713,7 +713,7 @@ def render_sidebar(model_status: dict) -> str:
         with col_title:
             st.markdown(
                 "<div style='padding-top:4px;'>"
-                "<div style='font-size:1.05rem;font-weight:700;letter-spacing:0.04em;color:#E8E8E5;'>MAINTENX <span style='color:#C69A48;'>AI</span></div>"
+                "<div style='font-size:1.05rem;font-weight:700;letter-spacing:0.04em;color:#E8E8E5;'>MaintenX_<span style='color:#C69A48;'>AI</span></div>"
                 "<div style='font-size:0.72rem;color:#92999D;'>Industrial Diagnostics</div>"
                 "</div>",
                 unsafe_allow_html=True,
