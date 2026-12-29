@@ -1,0 +1,263 @@
+{
+  "project": "MaintenX AI",
+  "version": "1.0.0",
+  "models_trained": true,
+  "mlp": {
+    "model_file": "models/mlp_model.pth",
+    "architecture": {
+      "input_dim": 8,
+      "hidden_dims": [
+        64,
+        32,
+        16
+      ],
+      "dropout": 0.2,
+      "use_batchnorm": true,
+      "output_dim": 1
+    },
+    "preprocessing": {
+      "type_categories": [
+        "H",
+        "L",
+        "M"
+      ],
+      "numerical_features": [
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]"
+      ],
+      "feature_names": [
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]",
+        "Type_H",
+        "Type_L",
+        "Type_M"
+      ],
+      "scaler_type": "StandardScaler",
+      "scaler_mean": [
+        300.01435714285714,
+        310.00662857142856,
+        1539.2374285714286,
+        40.00129999999999,
+        107.62357142857142
+      ],
+      "scaler_scale": [
+        2.0025307954522678,
+        1.4815316608297022,
+        180.2246548036701,
+        10.00530043933857,
+        63.85934444510986
+      ]
+    },
+    "decision_threshold": 0.5,
+    "metrics": {
+      "accuracy": 0.902,
+      "precision": 0.24468085106382978,
+      "recall": 0.9019607843137255,
+      "f1_score": 0.38493723849372385,
+      "roc_auc": 0.9712580684447693
+    }
+  },
+  "lstm": {
+    "model_file": "models/lstm_model.pth",
+    "dataset_subset": "FD001",
+    "sequence_length": 30,
+    "rul_cap": 125,
+    "architecture": {
+      "input_dim": 17,
+      "hidden_dim": 64,
+      "num_layers": 2,
+      "dropout": 0.2,
+      "fc_dim": 32,
+      "output_dim": 1
+    },
+    "preprocessing": {
+      "feature_names": [
+        "op_setting_1",
+        "op_setting_2",
+        "sensor_2",
+        "sensor_3",
+        "sensor_4",
+        "sensor_6",
+        "sensor_7",
+        "sensor_8",
+        "sensor_9",
+        "sensor_11",
+        "sensor_12",
+        "sensor_13",
+        "sensor_14",
+        "sensor_15",
+        "sensor_17",
+        "sensor_20",
+        "sensor_21"
+      ],
+      "scaler_type": "MinMaxScaler",
+      "scaler_data_min": [
+        -0.0087,
+        -0.0006,
+        641.21,
+        1571.04,
+        1385.19,
+        21.6,
+        549.85,
+        2387.9,
+        9021.73,
+        46.85,
+        518.69,
+        2387.88,
+        8099.94,
+        8.3279,
+        388.0,
+        38.14,
+        22.8942
+      ],
+      "scaler_data_max": [
+        0.0087,
+        0.0006,
+        644.53,
+        1616.91,
+        1441.49,
+        21.61,
+        556.06,
+        2388.56,
+        9244.59,
+        48.52,
+        523.38,
+        2388.56,
+        8293.72,
+        8.5848,
+        400.0,
+        39.43,
+        23.6184
+      ]
+    },
+    "metrics": {
+      "mae_cycles": 9.768653869628906,
+      "rmse_cycles": 13.95314468433662,
+      "rul_cap_used": 125
+    }
+  },
+  "thresholds": {
+    "failure_risk": {
+      "at_risk_prob": 0.35,
+      "critical_prob": 0.7
+    },
+    "rul": {
+      "low_rul_cycles": 50,
+      "critical_rul_cycles": 20
+    },
+    "health_score": {
+      "healthy_min": 70.0,
+      "at_risk_min": 40.0
+    }
+  },
+  "sensor_simulation": {
+    "conditions": {
+      "Normal": {
+        "ai4i": {
+          "Air temperature [K]": [
+            297.5,
+            300.5
+          ],
+          "Process temperature [K]": [
+            308.0,
+            310.5
+          ],
+          "Rotational speed [rpm]": [
+            1450.0,
+            1650.0
+          ],
+          "Torque [Nm]": [
+            32.0,
+            44.0
+          ],
+          "Tool wear [min]": [
+            10.0,
+            90.0
+          ]
+        },
+        "degradation_factor": 0.12
+      },
+      "Gradually Deteriorating": {
+        "ai4i": {
+          "Air temperature [K]": [
+            299.5,
+            301.8
+          ],
+          "Process temperature [K]": [
+            309.8,
+            311.6
+          ],
+          "Rotational speed [rpm]": [
+            1360.0,
+            1520.0
+          ],
+          "Torque [Nm]": [
+            42.0,
+            52.0
+          ],
+          "Tool wear [min]": [
+            95.0,
+            160.0
+          ]
+        },
+        "degradation_factor": 0.45
+      },
+      "High-Risk": {
+        "ai4i": {
+          "Air temperature [K]": [
+            301.2,
+            303.2
+          ],
+          "Process temperature [K]": [
+            311.0,
+            312.6
+          ],
+          "Rotational speed [rpm]": [
+            1260.0,
+            1410.0
+          ],
+          "Torque [Nm]": [
+            50.0,
+            62.0
+          ],
+          "Tool wear [min]": [
+            160.0,
+            205.0
+          ]
+        },
+        "degradation_factor": 0.72
+      },
+      "Critical": {
+        "ai4i": {
+          "Air temperature [K]": [
+            302.5,
+            304.5
+          ],
+          "Process temperature [K]": [
+            312.0,
+            313.8
+          ],
+          "Rotational speed [rpm]": [
+            1180.0,
+            1340.0
+          ],
+          "Torque [Nm]": [
+            58.0,
+            74.0
+          ],
+          "Tool wear [min]": [
+            200.0,
+            245.0
+          ]
+        },
+        "degradation_factor": 0.93
+      }
+    }
+  }
+}
